@@ -1,0 +1,65 @@
+{
+  "epochs": 1500,
+  "batch_size": 8,
+  "seed": 42,
+  "learning_rate": 0.001,
+  "validation_interval": 10,
+  "threshold": 0.5,
+  "input_size": 256,
+  "datasets": {
+    "NUAA-SIRST": {
+      "split": "splits/NUAA-SIRST.json",
+      "counts": {
+        "fit": 307,
+        "val": 34,
+        "test": 86
+      },
+      "num_queries": 8,
+      "cbam": true
+    },
+    "IRSTD-1k": {
+      "split": "splits/IRSTD-1k.json",
+      "counts": {
+        "fit": 720,
+        "val": 80,
+        "test": 201
+      },
+      "num_queries": 8,
+      "cbam": true
+    },
+    "NUDT-SIRST": {
+      "split": "splits/NUDT-SIRST.json",
+      "counts": {
+        "fit": 955,
+        "val": 106,
+        "test": 266
+      },
+      "num_queries": 4,
+      "cbam": false
+    }
+  },
+  "variants": {
+    "original": {},
+    "feature_query": {},
+    "q2": {
+      "num_queries": 2
+    },
+    "q4": {
+      "num_queries": 4
+    },
+    "q16": {
+      "num_queries": 16
+    },
+    "alpha0": {
+      "alpha": 0.0
+    },
+    "alpha025": {
+      "alpha": 0.25
+    },
+    "alpha1": {
+      "alpha": 1.0
+    },
+    "split_feedback": {},
+    "dense_conv5": {}
+  }
+}
